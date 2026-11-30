@@ -150,3 +150,8 @@ target_compile_options(mesh-loader-tests
 )
 
 add_test(NAME mesh-loader-tests COMMAND mesh-loader-tests)
+
+set_tests_properties(mesh-loader-tests
+    PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
