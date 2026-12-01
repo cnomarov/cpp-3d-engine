@@ -74,11 +74,71 @@ void testOutOfRangeIndexThrows()
     assert(outOfRangeErrorThrown);
 }
 
+void testEmptyMeshThrows()
+{
+    bool errorThrown = false;
+    try
+    {
+        MeshLoader::loadFromFile("tests/mesh/data/empty_mesh.mesh");
+    }
+    catch (const std::runtime_error &)
+    {
+        errorThrown = true;
+    }
+    assert(errorThrown);
+}
+
+void testMalformedVertexThrows()
+{
+    bool errorThrown = false;
+    try
+    {
+        MeshLoader::loadFromFile("tests/mesh/data/malformed_vertex.mesh");
+    }
+    catch (const std::runtime_error &)
+    {
+        errorThrown = true;
+    }
+    assert(errorThrown);
+}
+
+void testMalformedFaceThrows()
+{
+    bool errorThrown = false;
+    try
+    {
+        MeshLoader::loadFromFile("tests/mesh/data/malformed_face.mesh");
+    }
+    catch (const std::runtime_error &)
+    {
+        errorThrown = true;
+    }
+    assert(errorThrown);
+}
+
+void testUnknownRecordThrows()
+{
+    bool errorThrown = false;
+    try
+    {
+        MeshLoader::loadFromFile("tests/mesh/data/unknown_record.mesh");
+    }
+    catch (const std::runtime_error &)
+    {
+        errorThrown = true;
+    }
+    assert(errorThrown);
+}
+
 int main()
 {
     testMissingFileThrows();
     testInvalidHeaderThrows();
     testSuccessfulHeader();
     testOutOfRangeIndexThrows();
+    testEmptyMeshThrows();
+    testMalformedVertexThrows();
+    testMalformedFaceThrows();
+    testUnknownRecordThrows();
     return 0;
 }
